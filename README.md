@@ -19,7 +19,7 @@
       <td>Germany</td>
     </tr>
     <tr>
-      <td>The Knight</td>
+      <td><div align="center">The Knight</div></td>
       <td>Francisco Chang</td>
       <td>Mexico</td>
     </tr>
