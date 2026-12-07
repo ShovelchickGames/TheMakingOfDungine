@@ -6,7 +6,11 @@
 
 ---
 
-# About
+This will document the development of the Dungine game engine over 9 seperate "phases" before releasing version 1.0.
+
+Important documentation:
+
+
 
 <div align="center">
 
