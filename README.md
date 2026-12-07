@@ -17,11 +17,15 @@
       <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheKnight.png" alt="TheKnight"></td>
       <td><img src="https://github.com/ShovelchickGames/TheWizard/blob/main/.github/repo/logo/TheWizard.png" alt="TheWizard"></td>
       <td><img src="https://github.com/ShovelchickGames/TheRogue/blob/main/.github/repo/logo/TheRogue.png" alt="TheRogue"></td>
+      <td><img src="https://github.com/ShovelchickGames/TheDragon/blob/main/.github/repo/logo/TheDragon.png" alt="TheDragon"></td>
+      <td><img src="https://github.com/ShovelchickGames/TheLichKing/blob/main/.github/repo/logo/TheLichKing.png" alt="TheLichKing"></td>
     </tr>
     <tr>
       <td><div align="center"><a href="https://github.com/ShovelchickGames/TheKnight">The Knight</a></div></td>
       <td><div align="center"><a href="https://github.com/ShovelchickGames/TheWizard">The Wizard</a></div></td>
       <td><div align="center"><a href="https://github.com/ShovelchickGames/TheRogue">The Rogue</a></div></td>
+      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheKnight">The Dragon</a></div></td>
+      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheWizard">The Lich King</a></div></td>
     </tr>
   </table>
 
