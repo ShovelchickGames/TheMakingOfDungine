@@ -34,6 +34,15 @@ Important documentation:
 
 </div>
 
+- [Phase Two overview](dev/PhaseOne/phase-two-history.md)
+- Games
+  - [Queen of the Darkness](https://github.com/ShovelchickGames/QueenOfTheDarkness)
+  - [The Light](https://github.com/ShovelchickGames/TheLight)
+  - [The Vampire and his Dog](https://github.com/ShovelchickGames/TheVampireAndHisDog)
+  - [TBD]()
+  - [TBD]()
+
+
 ---
 
 <div align="center">
