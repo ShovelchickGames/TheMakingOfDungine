@@ -16,16 +16,6 @@ Important documentation:
 
   ![PhaseOne](.github/repo/readme/384x1XX/PhaseOne.png)
 
-Phase One focused on:
-
-| CHARACTERS | SETS | OTHER |
-|------------|------|-------|
-| Sir Roderick (Knight) | Knight |
-| Mordenhalden (Wizard) | Wizard |
-| Tamora (Rogue) | Alpha |
-| Abbazagorath (Dragon) | Beta |
-| Shagobeth (Lich) | Unlimited |
-
 |            |   |
 |-----------:|---|
 | CHARACTERS | Sir Roderick, Mordenhalden, Tamora, Abbazagorath (Dragon), Shagobeth |
