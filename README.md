@@ -25,7 +25,7 @@
       <td><div align="center"><a href="https://github.com/ShovelchickGames/TheWizard">The Wizard</a></div></td>
       <td><div align="center"><a href="https://github.com/ShovelchickGames/TheRogue">The Rogue</a></div></td>
       <td><div align="center"><a href="https://github.com/ShovelchickGames/TheDragon">The Dragon</a></div></td>
-      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheLichKing">The Lich King</a></div><td>
+      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheLichKing">The Lich King</a></div></td>
     </tr>
   </table>
 
