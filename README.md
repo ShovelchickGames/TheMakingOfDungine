@@ -16,15 +16,17 @@ Important documentation:
 
   ![PhaseOne](.github/repo/readme/384x1XX/PhaseOne.png)
 
-  - [Phase One overview](dev/PhaseOne/phase-one-history.md)
-  - Games
-    - [The Knight](https://github.com/ShovelchickGames/TheKnight)
-    - [The Wizard](https://github.com/ShovelchickGames/TheWizard)
-    - [The Rogue](https://github.com/ShovelchickGames/TheRogue)
-    - [The Dragon](https://github.com/ShovelchickGames/TheDragon)
-    - [The Lich King](https://github.com/ShovelchickGames/TheLichKing)
-
 </div>
+
+- [Phase One overview](dev/PhaseOne/phase-one-history.md)
+- Games
+  - [The Knight](https://github.com/ShovelchickGames/TheKnight)
+  - [The Wizard](https://github.com/ShovelchickGames/TheWizard)
+  - [The Rogue](https://github.com/ShovelchickGames/TheRogue)
+  - [The Dragon](https://github.com/ShovelchickGames/TheDragon)
+  - [The Lich King](https://github.com/ShovelchickGames/TheLichKing)
+
+
 
 ---
 
