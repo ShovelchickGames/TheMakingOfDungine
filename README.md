@@ -16,7 +16,7 @@
     <tr>
       <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheKnight.png" alt="TheKnight"></td>
       <td><img src="https://github.com/ShovelchickGames/TheWizard/blob/main/.github/repo/logo/TheWizard.png" alt="TheWizard"></td>
-      <td><img src="https://github.com/ShovelchickGames/TheWizard/blob/main/.github/repo/logo/TheRogue.png" alt="TheRogue"></td>
+      <td><img src="https://github.com/ShovelchickGames/TheRogue/blob/main/.github/repo/logo/TheRogue.png" alt="TheRogue"></td>
     </tr>
     <tr>
       <td><div align="center">The Knight</div></td>
