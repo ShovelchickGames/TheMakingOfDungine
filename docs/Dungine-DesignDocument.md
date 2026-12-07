@@ -2,57 +2,7 @@
 
 ## Phase One
 
-### D001: The Knight
 
-- [X] Everwoven: Sir Roderick
-- [X] Set: Knight
-- [X] Engine foundations
-- [X] UI
-- [X] Combat foundations
-- [X] Studio intro
-- [X] Title Screen
-
-### D002: The Wizard
-
-- [X] Everwoven: Mordenhalden
-- [X] Set: Wizard
-- [X] Animations
-
-### D003: The Rogue
-
-- [X] Everwoven: Tamora
-- [X] Set: Alpha00
-- [X] Card colors
-- [X] Standard card template
-
-### D004: The Dragon
-
-- [X] Everwoven: Abbazagorath
-- [X] Set: Alpha
-- [X] UI changes
-- [X] .pak file only includes necessary data
-- [X] Player's hand sorting
-
-
-### D005: The Lich King
-
-- [X] Everwoven: Shagobeth
-- [X] Set: Beta
-- [X] Card types
-  - [X] Creature
-  - [X] Interrupt
-  - [X] Ritual
-  - [X] Charm
-  - [X] Relic
-- [X] Card rarity
-  - [X] Common
-  - [X] Uncommon
-  - [X] Rare
-  - [X] Legendary
-  - [X] Epic
-- [X] Set symbols
-- [X] New Set: Beta
-- [X] Exit/forfeit match/game
 
 ## Phase Two
 
