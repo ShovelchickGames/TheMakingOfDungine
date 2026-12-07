@@ -8,7 +8,10 @@
 
 This will document the development of the Dungine game engine over 9 seperate "phases" before releasing version 1.0.
 
-Important documentation:
+Important documentation and resources:
+
+- [Design document and roadmap](/docs/DesignDocumentAndRoadmap.md)
+- [Color identities](/docs/ColorIdentitySystem.pdf)
 
 ---
 
@@ -33,6 +36,14 @@ Important documentation:
   ![PhaseTwo](.github/repo/readme/384x1XX/PhaseTwo.png)
 
 </div>
+
+- [Phase Two overview](dev/PhaseOne/phase-two-history.md)
+- Games
+  - [Queen of the Darkness](https://github.com/ShovelchickGames/QueenOfTheDarkness)
+  - [The Light](https://github.com/ShovelchickGames/TheLight)
+  - [The Vampire and his Dog](https://github.com/ShovelchickGames/TheVampireAndHisDog)
+  - [TBD]()
+  - [TBD]()
 
 ---
 
