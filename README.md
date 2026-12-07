@@ -15,12 +15,12 @@
   <table>
     <tr>
       <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheKnight.png" alt="TheKnight"></td>
-      <td>Maria Anders</td>
+      <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheWizard.png" alt="TheWizard"></td>
       <td>Germany</td>
     </tr>
     <tr>
       <td><div align="center">The Knight</div></td>
-      <td>Francisco Chang</td>
+      <td><div align="center">The Wizard</div></td>
       <td>Mexico</td>
     </tr>
   </table>
