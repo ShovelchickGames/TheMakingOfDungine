@@ -10,7 +10,8 @@ This will document the development of the Dungine game engine over 9 seperate "p
 
 Important documentation and resources:
 
-- [Dungeon design document](/docs/Dungine-DesignDocument.md)
+- [Design document and roadmap](/docs/DesignDocumentAndRoadmap.md)
+- [Color identities](/docs/ColorIdentitySystem.pdf)
 
 ---
 
