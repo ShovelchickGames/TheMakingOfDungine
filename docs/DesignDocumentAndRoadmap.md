@@ -1,43 +1,4 @@
-# Dungine: Design Document
-
-## Phase One
-
-
-
-## Phase Two
-
-### D006: Queen of the Darkness
-
-- [X] Everwoven: Dronningen
-- [X] Set: Unlimited
-- [X] New Shovelchick Games intro
-- [X] New Powered By Dungine intro
-- [X] New fonts
-- [X] Decoupled vfx from specific cards
-- [X] Keywords and abilities (not implemented yet)
-- [X] Combat is now two-sided (basic implementation)
-- [X] Collection viewer beta
-
-### D007: The Light
-
-- [X] Everwoven: Lady Light
-- [X] Shard/Shardwell generation changes
-  - [X] Drag to portrait
-- [X] Refactor (gotta use the remaining time!)
-- [X] Voice synthesis
-  - [X] Babble
-  - [X] Robotic formant speech
-- [ ] Town
-  - [X] Tavern: Assemble or swap out your active party of up to six characters with compatible alignments, and chat with patrons or check roster status.
-  - [X] Inn: Rest to recover HP and spell points, and level up characters who have earned enough experience.
-  - [X] Temple: Cure status ailments—including paralysis, petrification, death, and ash—for a steep gold fee, with a chance of failure on resurrections.
-  - [X] Weapons
-  - [X] Armor
-  - [X] Magic
-  - [X] Times of day
-  - [X] Weather
-  - [X] Seasons
-  - [X] SFX/VFX
+# Dungine: Design document and roadmap
 
 ### D008: The Vampire and his Dog
 
