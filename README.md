@@ -19,12 +19,11 @@
       <td><img src="https://github.com/ShovelchickGames/TheRogue/blob/main/.github/repo/logo/TheRogue.png" alt="TheRogue"></td>
     </tr>
     <tr>
-      <td><div align="center">The Knight</div></td>
-      <td><div align="center">The Wizard</div></td>
-      <td><div align="center">The Rogue</div></td>
+      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheKnight">The Knight</a></div></td>
+      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheWizard">The Wizard</a></div></td>
+      <td><div align="center"><a href="https://github.com/ShovelchickGames/TheRogue">The Rogue</a></div></td>
     </tr>
   </table>
-
 
 </div>
 
