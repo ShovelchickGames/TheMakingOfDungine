@@ -12,6 +12,20 @@
 
   ![PhaseOne](.github/repo/readme/384x1XX/PhaseOne.png)
 
+  <table>
+    <tr>
+      <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheKnight.png" alt="TheKnight"></td>
+      <td>Maria Anders</td>
+      <td>Germany</td>
+    </tr>
+    <tr>
+      <td>The Knight</td>
+      <td>Francisco Chang</td>
+      <td>Mexico</td>
+    </tr>
+  </table>
+
+
 </div>
 
 <div align="center">
