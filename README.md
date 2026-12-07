@@ -26,15 +26,11 @@ Important documentation:
   - [The Dragon](https://github.com/ShovelchickGames/TheDragon)
   - [The Lich King](https://github.com/ShovelchickGames/TheLichKing)
 
-
-
 ---
 
 <div align="center">
 
   ![PhaseTwo](.github/repo/readme/384x1XX/PhaseTwo.png)
-
-</div>
 
 ---
 
@@ -44,6 +40,8 @@ Important documentation:
 
 </div>
 
+2027
+
 ---
 
 <div align="center">
@@ -51,6 +49,8 @@ Important documentation:
   ![PhaseFour](.github/repo/readme/384x1XX/PhaseFour.png)
 
 </div>
+
+2027
 
 ---
 
@@ -60,6 +60,8 @@ Important documentation:
 
 </div>
 
+2027
+
 ---
 
 <div align="center">
@@ -67,6 +69,8 @@ Important documentation:
   ![PhaseSix](.github/repo/readme/384x1XX/PhaseSix.png)
 
 </div>
+
+2027
 
 ---
 
@@ -76,6 +80,8 @@ Important documentation:
 
 </div>
 
+2027
+
 ---
 
 <div align="center">
@@ -84,6 +90,8 @@ Important documentation:
 
 </div>
 
+2027
+
 ---
 
 <div align="center">
@@ -91,6 +99,8 @@ Important documentation:
   ![PhaseNine](.github/repo/readme/384x1XX/PhaseNine.png)
 
 </div>
+
+2027
 
 ---
 
