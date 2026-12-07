@@ -15,7 +15,7 @@
   <table>
     <tr>
       <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheKnight.png" alt="TheKnight"></td>
-      <td><img src="https://github.com/ShovelchickGames/TheKnight/blob/main/.github/repo/logo/TheWizard.png" alt="TheWizard"></td>
+      <td><img src="https://github.com/ShovelchickGames/TheWizard/blob/main/.github/repo/logo/TheWizard.png" alt="TheWizard"></td>
       <td>Germany</td>
     </tr>
     <tr>
