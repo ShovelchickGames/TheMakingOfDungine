@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase One: The Making of Five Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Literata:opsz,wght@7..72,400..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a dark studio notebook. Each game owns one accent colour, so the
+   timeline, the chapter headings and the charts read as one line of five.
+   Display face for headlines and labels, a book serif for the long reading,
+   a mono for file names. Single dark theme, chosen on purpose. */
+:root {
+  color-scheme: dark;
+  --bg: #121417;
+  --panel: #1a1e24;
+  --panel-2: #222730;
+  --ink: #ebe7de;
+  --muted: #a4aab4;
+  --line: #2d333d;
+  --knight: #8fb3d9;
+  --wizard: #b08fff;
+  --rogue: #7fd19c;
+  --dragon: #f08c52;
+  --lich: #5fd0c4;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: Literata, Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --measure: 66ch;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--body);
+}
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; max-width: var(--measure); }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10; background: rgb(18 20 23 / .92);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+}
+.topbar nav { display: flex; gap: 18px; overflow-x: auto; padding: 12px 0; font: 600 .85rem/1 var(--display); }
+.topbar nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+.topbar nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 72px 0 40px; }
+.kicker { font: 600 .8rem/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); font-weight: 800; letter-spacing: -.02em; max-width: 14ch; }
+.hero h1 .five { color: var(--ink); background: linear-gradient(90deg, var(--knight), var(--wizard), var(--rogue), var(--dragon), var(--lich)) 0 0 / 100% 0.14em no-repeat; background-position: 0 92%; }
+.lede { font-size: 1.22rem; color: #d6d2c9; margin-top: 22px; }
+
+/* Timeline */
+.timeline { margin: 44px 0 10px; position: relative; }
+.timeline .rail { height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+.timeline .rail span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--knight), var(--wizard), var(--rogue), var(--dragon), var(--lich)); transform-origin: left; animation: draw 1.4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.stops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 18px; }
+.stop { border-top: 0; padding-top: 4px; }
+.stop a { text-decoration: none; display: block; }
+.stop .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); margin: -24px 0 16px; box-shadow: 0 0 0 4px var(--bg); }
+.stop h3 { font-size: 1.08rem; font-weight: 700; color: var(--accent); }
+.stop p { font-size: .88rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+/* Sections */
+section.block { padding: 64px 0 8px; border-top: 1px solid var(--line); margin-top: 48px; }
+section.block > h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 750; letter-spacing: -.01em; margin-bottom: 18px; }
+.eyebrow { font: 600 .78rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+
+/* Chain diagram */
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch; margin: 26px 0 8px; }
+.chain .box { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 14px 14px 16px; }
+.chain .box b { font: 700 1.05rem/1.2 var(--display); color: var(--accent); display: block; }
+.chain .box small { color: var(--muted); font-size: .8rem; }
+.chain .link { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: .78rem; color: var(--muted); padding: 0 6px; }
+.chain .link i { font-style: normal; font-size: 1.4rem; color: var(--ink); line-height: 1; }
+.chain .link span { font-family: var(--display); line-height: 1.3; margin-top: 4px; }
+@media (max-width: 760px) {
+  .chain { grid-template-columns: 1fr; gap: 10px; }
+  .chain .link { flex-direction: row; gap: 10px; padding: 4px 0; }
+  .chain .link span { margin: 0; text-align: left; }
+  .stops { grid-template-columns: 1fr; }
+  .stop .dot { margin: 0 0 10px; }
+}
+
+/* Callouts */
+.callout {
+  border-left: 4px solid var(--accent, var(--ink)); background: var(--panel); border-radius: 0 10px 10px 0;
+  padding: 16px 20px; margin: 26px 0; max-width: 72ch;
+}
+.callout h4 { font-size: .98rem; font-weight: 700; margin-bottom: 6px; color: var(--accent, var(--ink)); }
+.callout p { margin: 0; font-size: .97rem; }
+.callout p + p { margin-top: .6em; }
+
+/* Games */
+article.game { padding: 56px 0 10px; border-top: 1px solid var(--line); margin-top: 56px; }
+article.game > header { margin-bottom: 22px; }
+article.game .kicker { color: var(--accent); }
+article.game h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
+article.game .deck { font: 500 1.2rem/1.45 var(--display); color: #dcd8cf; max-width: 42ch; margin-top: 12px; }
+article.game h3 { font: 700 1.3rem/1.2 var(--display); margin: 34px 0 12px; }
+.moments { margin-top: 10px; }
+.moments ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.moments li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); max-width: 76ch; }
+.moments li:last-child { border-bottom: 1px solid var(--line); }
+.moments .ch { font: 600 .82rem/1.9 var(--mono); color: var(--accent); }
+.moments li p { margin: 0; }
+
+figure { margin: 30px 0; }
+figure img { border-radius: 10px; border: 1px solid var(--line); background: #0d0f12; }
+figure figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; max-width: 70ch; line-height: 1.5; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 30px 0; }
+.pair figure { margin: 0; }
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+
+.carry { margin-top: 30px; padding: 20px 22px; background: var(--panel-2); border-radius: 10px; max-width: 74ch; }
+.carry h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.1rem; }
+.carry p:last-child { margin-bottom: 0; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 18px 0 8px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 700 .8rem/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td { font-family: var(--body); }
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgb(255 255 255 / .25); }
+.table-wrap { overflow-x: auto; }
+
+/* Interactives */
+.demo { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 28px 0; }
+.demo h4 { font: 700 1.02rem/1.2 var(--display); margin-bottom: 4px; }
+.demo .hint { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+.demo button {
+  font: 700 .9rem/1 var(--display); color: #151618; background: var(--ink); border: 0; border-radius: 999px;
+  padding: 10px 16px; cursor: pointer; margin: 4px 8px 4px 0;
+}
+.demo button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.demo button:hover { filter: brightness(1.08); }
+.demo .status { font: 600 .85rem/1.4 var(--mono); color: var(--muted); min-height: 1.4em; margin-top: 6px; }
+canvas.stage { width: 100%; height: auto; display: block; border-radius: 8px; background: #101216; }
+
+/* Sleep card */
+.sleepstage { display: flex; justify-content: center; padding: 18px 0 6px; }
+.scard { position: relative; width: 170px; height: 238px; border-radius: 12px; background: linear-gradient(#f4f1ea, #e6e1d6); border: 1px solid #3b3f48; overflow: hidden; color: #1b1c20; box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+.scard .bar { margin: 8px; height: 26px; border-radius: 4px; background: #5b6170; color: #fff; font: 700 .8rem/26px var(--display); padding-left: 8px; }
+.scard .art { margin: 0 8px; height: 110px; border-radius: 4px; background: radial-gradient(circle at 50% 60%, #c9b59a, #7a6a58); }
+.scard .txt { margin: 8px; font: 600 .72rem/1.35 var(--display); }
+.scard .stats { position: absolute; right: 8px; bottom: 8px; font: 700 .9rem/1 var(--display); background: #ffffff; border-radius: 4px; padding: 4px 6px; }
+.cloud { position: absolute; left: 50%; top: 44%; width: 120px; height: 80px; transform: translate(-50%, -50%); opacity: 0; animation: cloudfade 6s ease-in-out infinite; }
+.cloud i { position: absolute; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: inset 0 -6px 0 rgb(0 0 0 / .08); }
+.cloud i:nth-child(1) { width: 62px; height: 62px; left: 10px; top: 16px; }
+.cloud i:nth-child(2) { width: 52px; height: 52px; left: 48px; top: 6px; }
+.cloud i:nth-child(3) { width: 46px; height: 46px; left: 66px; top: 28px; }
+.cloud i:nth-child(4) { width: 70px; height: 40px; left: 22px; top: 36px; border-radius: 30px; }
+.zzz { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); font: 800 1.5rem/1 var(--display); color: #2a2d36; text-shadow: 0 0 0 #fff, 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff; pointer-events: none; }
+.zzz span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; animation: zzz 2.4s ease-in infinite; }
+.zzz span:nth-child(2) { animation-delay: .8s; font-size: 1.2rem; }
+.zzz span:nth-child(3) { animation-delay: 1.6s; font-size: .9rem; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0,0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(26px,-54px); } }
+@keyframes cloudfade { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+/* Life band */
+.lifeline { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 10px 0; }
+.lifeband { width: 170px; height: 52px; border-radius: 10px; background: #2a2f38; border: 1px solid #3c434f; display: grid; place-items: center; font: 800 1.8rem/1 var(--display); position: relative; }
+.lifeband.flash { animation: redflash var(--per, .3s) ease-out 1; }
+.lifeband.gain { animation: greenflash var(--per, .3s) ease-out 1; }
+@keyframes redflash { 0% { background: #E5484D; } 100% { background: #2a2f38; } }
+@keyframes greenflash { 0% { background: #3DAE5C; } 100% { background: #2a2f38; } }
+.delta { font: 800 1.5rem/1 var(--display); opacity: 0; color: #E5484D; min-width: 3.2ch; }
+.delta.show { animation: deltashow 3s ease-in-out 1 forwards; }
+.delta.gain { color: #3DAE5C; }
+@keyframes deltashow { 0% { opacity: 0; } 17% { opacity: 1; } 67% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Phase strip */
+.phases { position: relative; display: flex; gap: 0; flex-wrap: wrap; align-items: center; margin: 8px 0 4px; }
+.phases .p { font: 600 .92rem/1 var(--display); color: var(--muted); padding: 10px 12px; position: relative; z-index: 1; border-radius: 6px; }
+.phases .p.real::after { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-left: 6px; vertical-align: 2px; opacity: .6; }
+.phases .sep { color: var(--line); font-family: var(--display); padding: 0 2px; }
+.phases .box { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 6px; background: #2b313b; border: 1px solid var(--dragon); transition: transform .45s cubic-bezier(.2,.7,.2,1), width .45s cubic-bezier(.2,.7,.2,1); }
+.phases .p.lit { color: var(--ink); }
+.legend { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+
+/* Charts */
+.bars { display: grid; gap: 12px; margin: 18px 0 8px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 64px; gap: 12px; align-items: center; font-size: .95rem; }
+.bar-row .name { font: 700 .95rem/1.2 var(--display); color: var(--accent); }
+.bar-row .track { height: 16px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.bar-row .fill { height: 100%; width: var(--w); background: var(--accent); border-radius: 4px; transform-origin: left; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.bar-row .val { font: 700 .95rem/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 96px 1fr 48px; } }
+
+/* Split bar for board scene */
+.split { display: grid; gap: 8px; margin: 14px 0 6px; }
+.split .row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; font-size: .9rem; color: var(--muted); }
+.split .seg { display: flex; height: 26px; border-radius: 5px; overflow: hidden; }
+.split .seg span { display: block; height: 100%; }
+
+/* Lessons & terms */
+.lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+.lesson { background: var(--panel); border-radius: 10px; padding: 18px 20px; border: 1px solid var(--line); }
+.lesson h3 { font-size: 1.08rem; margin: 0 0 8px; }
+.lesson p { margin: 0; font-size: .95rem; }
+@media (max-width: 720px) { .lessons { grid-template-columns: 1fr; } }
+dl.terms { display: grid; grid-template-columns: 1fr 2fr; gap: 0; margin: 14px 0 0; }
+dl.terms dt, dl.terms dd { padding: 11px 0; border-bottom: 1px solid var(--line); margin: 0; }
+dl.terms dt { font: 700 .98rem/1.3 var(--display); }
+dl.terms dd { color: #d6d2c9; font-size: .95rem; }
+@media (max-width: 620px) { dl.terms { grid-template-columns: 1fr; } dl.terms dt { border-bottom: 0; padding-bottom: 0; } }
+
+footer { padding: 48px 0 60px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 60px; }
+footer p { max-width: 72ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#knight">The Knight</a>
+      <a href="#wizard">The Wizard</a>
+      <a href="#rogue">The Rogue</a>
+      <a href="#dragon">The Dragon</a>
+      <a href="#lich">The Lich King</a>
+      <a href="#carried">Ideas carried forward</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#terms">Terms</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap" id="top">
+  <p class="kicker">Dungine · Phase One</p>
+  <h1>Five card games, <span class="five">one studio notebook</span></h1>
+  <p class="lede">From 30 November to 3 December 2026, the studio built five small card games one after another. Each game started from the one before it, and each left a diary of what was decided, what broke and what was learned. This page turns those diaries into one story.</p>
+</header>
+
+<main class="wrap">
+
+<section id="overview" class="block">
+  <p class="eyebrow">Overview</p>
+  <h2>What was built</h2>
+  <p>Each game is a card battle. Two sides each have a life total, a deck of cards and a row of slots. Players drag creatures into slots, cast spells at the other side's creatures, and try to reduce the other side's life to zero. The games were built in C# with MonoGame, a free toolkit for making games, and the code was kept in a shared project history so every change could be traced.</p>
+  <p>Phase One was meant as a series of stepping stones. The Knight's final chapter describes the series as one that "builds toward a complex card RPG". Each game took what worked from the last, and each one was then changed.</p>
+
+  <p class="eyebrow" style="margin-top:34px">How the games were linked</p>
+  <div class="chain" role="list" aria-label="How each game passed its work to the next">
+    <div class="box" role="listitem" style="--accent: var(--knight)"><b>The Knight</b><small>Game 1 · 22 chapters</small></div>
+    <div class="link" role="presentation"><i>→</i><span>Engine, studio intro, title screen, tests</span></div>
+    <div class="box" role="listitem" style="--accent: var(--wizard)"><b>The Wizard</b><small>Game 2 · 12 chapters</small></div>
+    <div class="link" role="presentation"><i>→</i><span>Everything, with all art and characters</span></div>
+    <div class="box" role="listitem" style="--accent: var(--rogue)"><b>The Rogue</b><small>Game 3 · 14 chapters</small></div>
+    <div class="link" role="presentation"><i>→</i><span>Engine and content as the starting point</span></div>
+    <div class="box" role="listitem" style="--accent: var(--dragon)"><b>The Dragon</b><small>Game 4 · 41 chapters</small></div>
+    <div class="link" role="presentation"><i>→</i><span>Engine and content as the starting point</span></div>
+    <div class="box" role="listitem" style="--accent: var(--lich)"><b>The Lich King</b><small>Game 5 · 25 chapters</small></div>
+  </div>
+  <p class="legend" style="margin-top:14px">Each game began as a copy of the last game's project, under a new name. The notes count 114 chapters in all.</p>
+
+  <aside class="callout" style="--accent: var(--ink)">
+    <h4>Who wrote the notes</h4>
+    <p>Each chapter is a diary entry written while the work was happening. The owner chose what to build. An AI coding assistant made most of the changes and wrote each chapter, and the notes say what was run, what was seen on screen and what was not checked. This page keeps those limits.</p>
+  </aside>
+</section>
+
+<section id="timeline" class="block">
+  <p class="eyebrow">Timeline</p>
+  <h2>Five games in four days</h2>
+  <p>The notes are dated from 30 November to 3 December 2026. The Knight and the Wizard were started on the first day. The Dragon was the longest, running across three days.</p>
+  <div class="timeline" aria-label="Timeline of the five games">
+    <div class="rail" aria-hidden="true"><span></span></div>
+    <div class="stops">
+      <div class="stop" style="--accent: var(--knight)"><div class="dot"></div><a href="#knight"><h3>The Knight</h3><p>30 Nov · a studio intro, a title screen and a first battle</p></a></div>
+      <div class="stop" style="--accent: var(--wizard)"><div class="dot"></div><a href="#wizard"><h3>The Wizard</h3><p>30 Nov to 1 Dec · new rules, spells and animations</p></a></div>
+      <div class="stop" style="--accent: var(--rogue)"><div class="dot"></div><a href="#rogue"><h3>The Rogue</h3><p>1 Dec · a dark board, coloured cards and instants</p></a></div>
+      <div class="stop" style="--accent: var(--dragon)"><div class="dot"></div><a href="#dragon"><h3>The Dragon</h3><p>1 to 3 Dec · the largest game, with many sets and monsters</p></a></div>
+      <div class="stop" style="--accent: var(--lich)"><div class="dot"></div><a href="#lich"><h3>The Lich King</h3><p>3 Dec · official card types, a second set and a review</p></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE KNIGHT ============================ -->
+<article class="game" id="knight" style="--accent: var(--knight)">
+  <header>
+    <p class="kicker">Game 1 · 30 November 2026 · 22 chapters</p>
+    <h2>The Knight</h2>
+    <p class="deck">A first card battle, a studio intro, and the foundation every later game was built on.</p>
+  </header>
+
+  <p>The Knight began with an empty folder. Before any game code was written, the team set out a home for it: folders for code, documentation and the world's lore, a licence, and written instructions for the AI assistants that would help build it.</p>
+  <p>The studio intro came next. A silhouetted woman walks in from the left, dragging a shovel. She turns, lifts the shovel and strikes the ground, and the studio name appears where it lands. It took several chapters to get right. The walk changed from stiff steps to a heel-to-toe stride, and the outline was smoothed so the hips, shoulders and hair read clearly.</p>
+
+  <figure>
+    <img src="img/knight-intro.gif" width="1280" height="720" loading="lazy" alt="A black silhouette of a woman walks onto a white screen dragging a shovel, lifts it and strikes the ground. The studio name appears at the point of impact.">
+    <figcaption>The studio intro as a looping GIF, from the Knight's notes. The game plays the same sequence live, and a player can skip it.</figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure>
+      <img src="img/knight-title-play.png" width="1280" height="720" loading="lazy" alt="The title screen: THE in small black letters above KNIGHT in heavy black letters, with a black Play button below.">
+      <figcaption>The title screen, with a Play button added in chapter 010.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/knight-board.png" width="1280" height="720" loading="lazy" alt="The first card battle board, with portraits for Sir Roderick and the Rats and rows of placeholder cards.">
+      <figcaption>The first card battle, Sir Roderick against the Rats, with placeholder cards on both sides.</figcaption>
+    </figure>
+  </div>
+
+  <aside class="callout" style="--accent: var(--knight)">
+    <h4>What is a data file?</h4>
+    <p>A data file is a plain text file holding numbers, names and settings. The game reads it when it starts. The Knight's chapter 011 moved the window settings, colours and title layout into these files, so a designer can change 20 to 25 and the game changes with it, without any programming.</p>
+    <p>If a setting is missing or misspelled, the game stops and names the file. That rule came early, and every later game kept it.</p>
+  </aside>
+
+  <div class="moments">
+    <h3>Key moments</h3>
+    <ol>
+      <li><span class="ch">001</span><p>A home for the project: folders, a licence and rules for the AI assistants.</p></li>
+      <li><span class="ch">002</span><p>The first window opens. The game is a MonoGame project, built to run on both Windows and macOS.</p></li>
+      <li><span class="ch">004–007</span><p>The studio intro is drawn in code. The silhouette walks, turns and strikes, and its outline is refined over four chapters.</p></li>
+      <li><span class="ch">009–010</span><p>The intro leads to a title screen. The heavy title lettering is made from images, and a Play button follows.</p></li>
+      <li><span class="ch">011</span><p>Settings move into data files, so the code becomes the engine and the files define the game.</p></li>
+      <li><span class="ch">018</span><p>The first complete card battle. Each side has 20 life, five slots, a 40-card deck and a Mana Well that grows each turn.</p></li>
+      <li><span class="ch">021</span><p>The game packs into one file of about 50 MB that runs without installing anything else.</p></li>
+    </ol>
+  </div>
+
+  <figure style="margin-top:26px">
+    <img src="img/knight-attack.png" width="1280" height="720" loading="lazy" alt="A card battle board in which a blocking creature is being destroyed by an attacker.">
+    <figcaption>A blocker destroyed during an attack. Chapter 018 notes that the rules were first readings and were written as settings where possible, so they could be changed in one place.</figcaption>
+  </figure>
+
+  <div class="carry">
+    <h3>Carried forward</h3>
+    <p>Almost all of the engine went into The Wizard: the scene system, the data loader, the studio intro, the title screen, text drawing and the tests. The Knight's last chapter listed its open rules, such as whether casting should spend mana. Those questions were answered as the next games were built.</p>
+  </div>
+</article>
+
+<!-- ============================ THE WIZARD ============================ -->
+<article class="game" id="wizard" style="--accent: var(--wizard)">
+  <header>
+    <p class="kicker">Game 2 · 30 November to 1 December 2026 · 12 chapters</p>
+    <h2>The Wizard</h2>
+    <p class="deck">New rules, real decks, and the first animations. Dragging a card onto the board replaces clicking.</p>
+  </header>
+
+  <p>The Wizard began by copying the Knight's foundation. Its own rules came next, and they changed how the game played. Casting a card spends mana from the Mana Well. The first player is picked at random. A new creature cannot attack on the turn it arrives. Damage stays on a creature from one turn to the next, shown by a defence number that turns orange once it has been hurt.</p>
+  <p>Cards became a collection. The first set grew to 100 cards, with each side drawing only from its own. A card is played by dragging it onto a slot, and a glowing outline shows where it can go. A spell is dragged onto a target.</p>
+
+  <div class="pair">
+    <figure>
+      <img src="img/wiz-damaged.png" width="1280" height="720" loading="lazy" alt="A battle against the Rats. Damaged creatures show orange defence numbers.">
+      <figcaption>A battle in which damaged creatures show orange defence numbers, from chapter 002.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/wiz-won.png" width="1280" height="720" loading="lazy" alt="The victory screen, with a Next Battle button.">
+      <figcaption>The victory screen after beating the Rats, with a button for the next battle.</figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <figure>
+      <img src="img/wiz-drag.png" width="1280" height="720" loading="lazy" alt="A creature card being dragged over a glowing empty slot.">
+      <figcaption>Dragging a creature over the slot it can enter, from chapter 004.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/wiz-asleep.png" width="1280" height="720" loading="lazy" alt="A newly cast creature card with a cartoon cloud and the letters Zzz over its picture.">
+      <figcaption>A newly cast creature sleeps under a cloud until its side's turn ends.</figcaption>
+    </figure>
+  </div>
+
+  <div class="moments">
+    <h3>Key moments</h3>
+    <ol>
+      <li><span class="ch">002</span><p>Mordenhalden, a wizard, becomes the hero. Beating the Rats leads to the Zombies.</p></li>
+      <li><span class="ch">003</span><p>Spells arrive. A spell hits one enemy creature and then goes to its caster's discard pile. Fireball's cost was set later, and the owner lowered it from 4 to 3 in chapter 005.</p></li>
+      <li><span class="ch">004</span><p>Dragging replaces clicking. A new creature's sleep cloud was redrawn several times, until it faded in once when cast and out once when the turn ended.</p></li>
+      <li><span class="ch">005</span><p>The first real set reaches 100 cards. A throwaway program played 4,000 computer games for each pairing. The notes say the Zombies were meant to be harder but were about as hard as the Rats.</p></li>
+      <li><span class="ch">006–007</span><p>Fireball flies across the board and explodes. Zap and Lightning Bolt get their own cast and impact effects.</p></li>
+      <li><span class="ch">009</span><p>When something fails to load, an error box names the file and, for broken JSON, the line. Before this, a mistake in an edited file stopped the game without saying why.</p></li>
+      <li><span class="ch">010</span><p>A short synthesized clunk plays as the title screen appears.</p></li>
+      <li><span class="ch">011</span><p>The data moves out of the program. The published game file drops from 112.7 MB to 40.5 MB, and the data sits in a 71.9 MB pack beside it.</p></li>
+      <li><span class="ch">012</span><p>A new rule of the series: every game starts with the studio intro, then the Dungine splash, then the title screen.</p></li>
+    </ol>
+  </div>
+
+  <h3>Try the effects</h3>
+
+  <div class="demo" aria-labelledby="fb-title">
+    <h4 id="fb-title">Fireball in flight</h4>
+    <p class="hint">A recreation of the effect described in chapter 006: a bright core, a trailing flame, then a burst of fire and embers. The flight and the impact each take 0.6 seconds.</p>
+    <canvas class="stage" id="fb" width="640" height="260" role="img" aria-label="Animated recreation of a Fireball flying from a card in the hand to a creature, then exploding."></canvas>
+    <p><button type="button" id="fb-go">Cast Fireball</button></p>
+    <p class="status" id="fb-status" aria-live="polite">Press the button to cast.</p>
+  </div>
+
+  <div class="demo" aria-labelledby="sl-title">
+    <h4 id="sl-title">The sleeping creature</h4>
+    <p class="hint">A recreation of chapter 004: a cloud and black "Zzz" letters over a creature that was just cast. The letters pop up and drift away in a loop.</p>
+    <div class="sleepstage">
+      <div class="scard" role="img" aria-label="A recreated creature card called Cinder Dog, with a cloud and Zzz letters over its picture.">
+        <div class="bar">Cinder Dog</div>
+        <div class="art"></div>
+        <div class="txt">Creature · Dog<br>Sleeps until its side's turn ends.</div>
+        <div class="stats">1/2</div>
+        <div class="cloud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="zzz" aria-hidden="true"><span>Zzz</span><span>Zzz</span><span>Z</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo" aria-labelledby="snd-title">
+    <h4 id="snd-title">Sound</h4>
+    <p class="hint">The notes describe two sounds: a sharp clunk with a low knock as the title appears (chapter 010), and a thunderclap with a fading rumble for Lightning Bolt (chapter 007). These are close recreations made for this page, not the game's own files.</p>
+    <p>
+      <button type="button" id="snd-clunk">Play the title clunk</button>
+      <button type="button" id="snd-thunder" class="ghost">Play the thunderclap</button>
+    </p>
+    <p class="status" id="snd-status" aria-live="polite">Sound needs a press first, because browsers block sound until then.</p>
+  </div>
+
+  <aside class="callout" style="--accent: var(--wizard)">
+    <h4>What is a Mana Well?</h4>
+    <p>The Mana Well is the pool a side can spend each turn. It starts small and grows. A card can only be cast if its cost fits in the well. The Wizard was the first game to make casting use that pool up.</p>
+  </aside>
+
+  <div class="carry">
+    <h3>Carried forward</h3>
+    <p>The Wizard's notes name what the next games should keep: the scene system, the data loader and its clear errors, the data pack, rounded shapes and on-screen text, and the splash sequence. Its own warning was that a card could only do damage or add defence, and that a larger card game would need card effects planned early.</p>
+  </div>
+</article>
+
+<!-- ============================ THE ROGUE ============================ -->
+<article class="game" id="rogue" style="--accent: var(--rogue)">
+  <header>
+    <p class="kicker">Game 3 · 1 December 2026 · 14 chapters</p>
+    <h2>The Rogue</h2>
+    <p class="deck">A copy of the Wizard that looked different. A dark board, coloured cards, a hand you can point at, and a second set of cards with instants.</p>
+  </header>
+
+  <p>The Rogue began as an untouched copy of the template, filled with The Wizard's engine, tests and every character. The owner asked for all of the art to come across, so the game began with about 142 MB of data. Its own story was left for the owner to write, so it still played as The Wizard, with Mordenhalden against the Rats and then the Zombies.</p>
+  <p>Most of the Rogue's work was about how the board looks and feels. The board went dark and the cards went off-white. The opponent's hand was hidden. Each card colour got its own frame, and the End Turn button became a small round control.</p>
+
+  <figure>
+    <img src="img/rogue-first.png" width="1280" height="720" loading="lazy" alt="A battle between Mordenhalden and the Rats in a window titled The Rogue.">
+    <figcaption>The first battle in the copied game, from chapter 001. The window reads The Rogue, but the game still played as The Wizard.</figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure>
+      <img src="img/rogue-dark.png" width="1280" height="720" loading="lazy" alt="A dark board with off-white cards, Mordenhalden against the Rats.">
+      <figcaption>The dark board with off-white cards, from chapter 006.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/rogue-colors.png" width="1280" height="720" loading="lazy" alt="The Rats' cards in a purple frame, on both sides of the board.">
+      <figcaption>The Rats' cards in their purple frame, from chapter 008. The frames were drawn from vector art and turned into images.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="img/rogue-hand.gif" width="1280" height="720" loading="lazy" alt="A card rising from a half-hidden hand, then being dragged with a gentle float.">
+    <figcaption>A card rises from the half-hidden hand when the pointer rests on it, then floats as it is dragged. From chapter 007.</figcaption>
+  </figure>
+
+  <div class="moments">
+    <h3>Key moments</h3>
+    <ol>
+      <li><span class="ch">002</span><p>Portraits are shrunk to 512 pixels in the packed game only. The data pack falls from 144.6 MB to 98.9 MB, and the source art stays full size.</p></li>
+      <li><span class="ch">003</span><p>The window stays a fixed size on the intros and title screen, so they always look the same.</p></li>
+      <li><span class="ch">006</span><p>The board takes the colour of the old card face, and the cards become off-white. Buttons stay light so they are not lost on the dark board.</p></li>
+      <li><span class="ch">008</span><p>Each card now has a colour. Six frames (Purple, Red, White, Blue, Green and Colourless) are drawn once, and the game writes the card's name and numbers on top at run time.</p></li>
+      <li><span class="ch">009</span><p>Tamora joins as a rogue, with a dark leather look and a dagger. Her backstory starts with a merchant who will not pay her.</p></li>
+      <li><span class="ch">010</span><p>The End Turn button becomes a circle with three looks: dim when the turn cannot end, dim with a light moving around it when it can end but a card can still be cast, and bright when nothing is left to do.</p></li>
+      <li><span class="ch">011</span><p>Mobs (the monsters) now carry their own cards in their own files.</p></li>
+      <li><span class="ch">012</span><p>A new set of 150 cards, in White, Blue and Green. Instants can be cast on either side's turn. They go onto a stack, and the newest one resolves first.</p></li>
+      <li><span class="ch">013</span><p>A card in hand grows when pointed at, and the old status line at the top of the board is removed.</p></li>
+      <li><span class="ch">014</span><p>The game closes at version 1.0.0.0, with its changelog, release notes, roadmap and known issues filled in.</p></li>
+    </ol>
+  </div>
+
+  <div class="pair">
+    <figure>
+      <img src="img/rogue-stack.png" width="1280" height="720" loading="lazy" alt="A blue hand and two instants waiting on a stack in the middle of the board.">
+      <figcaption>Two instants waiting on the stack, from chapter 012. The picture is a test board drawn by a throwaway program.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/rogue-hover.png" width="1280" height="720" loading="lazy" alt="A blue card in hand, enlarged to twice its size, over the board.">
+      <figcaption>A hovered card drawn at twice its size, from chapter 013.</figcaption>
+    </figure>
+  </div>
+
+  <aside class="callout" style="--accent: var(--rogue)">
+    <h4>What is a stack?</h4>
+    <p>A stack is a pile of cards waiting to take effect. The newest card on top resolves first, just as the last plate placed on a pile is the first one taken off. This lets an interrupt answer something that was just cast. The Rogue added the stack, and every later game kept it.</p>
+  </aside>
+
+  <div class="carry">
+    <h3>Carried forward</h3>
+    <p>The Rogue's notes list the parts to keep: the rules engine, which has no drawing code in it, the card sets, and the spell animations. Its warning for later games was that the board screen mixed layout, drawing, input and timing in one large class. That split came in The Lich King. The Rogue also left its lore empty for the owner to write.</p>
+  </div>
+</article>
+
+<!-- ============================ THE DRAGON ============================ -->
+<article class="game" id="dragon" style="--accent: var(--dragon)">
+  <header>
+    <p class="kicker">Game 4 · 1 to 3 December 2026 · 41 chapters</p>
+    <h2>The Dragon</h2>
+    <p class="deck">The longest game in Phase One. It added a Red colour, sets of cards, a ladder of opponents, a studio intro with new animation, and a board that began to look finished.</p>
+  </header>
+
+  <p>The Dragon started as a copy of The Rogue. Its first days went into two things at once. One was the studio intro and the Dungine splash, a short dungeon film that opens the game. The other was a long run of changes to the card board. The notes record the board changing many times, sometimes after a single request.</p>
+
+  <h3>The intros, refined again</h3>
+  <p>The silhouette got new legs and feet, a stopping step, a smoother stride, and a fuller bust. One change, a 200 percent bust increase, was tried and then reverted, with the previous shape restored (chapter 007).</p>
+  <p>The Dungine splash was then made from a dungeon film. Its frames were turned to grayscale, with the torch flames kept in colour (chapter 008). They were then redrawn in one-bit black and white dots (chapter 009). The title in the splash became two lines of white pixel lettering on black (chapter 010).</p>
+
+  <aside class="callout" style="--accent: var(--dragon)">
+    <h4>What is one-bit dithering?</h4>
+    <p>A one-bit picture has only two values for each pixel: black or white. To show shades of grey, a picture can use patterns of dots, which is the same idea older printed newspapers used. The chapter 009 splash is drawn this way, with fire kept in colour.</p>
+  </aside>
+
+  <h3>Bringing the monsters to life</h3>
+  <p>Chapters 013 to 021 gave the monsters decks. Each of the Bats, Hags, Kobolds, Ogres, Skeletons, Skeleton Warriors, Spiders and five kinds of Slime got 40 cards and the same opponent behaviour as the Rats and Zombies. Chapter 022 then gave each monster a colour, which shows as a ring around its portrait.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Monster</th><th>Cards</th><th>Portrait colour</th></tr></thead>
+      <tbody>
+        <tr><td>Rats</td><td>Purple</td><td><span class="swatch" style="background:#9b5de5"></span>Purple and <span class="swatch" style="background:#e5484d"></span>Red</td></tr>
+        <tr><td>Zombies</td><td>Purple (cards unchanged)</td><td>All five: Purple, Red, Green, Blue, White</td></tr>
+        <tr><td>Bats</td><td>Purple</td><td><span class="swatch" style="background:#9b5de5"></span>Purple</td></tr>
+        <tr><td>Hags</td><td>Purple, Red</td><td><span class="swatch" style="background:#9b5de5"></span>Purple</td></tr>
+        <tr><td>Kobolds</td><td>Red</td><td><span class="swatch" style="background:#e5484d"></span>Red</td></tr>
+        <tr><td>Ogres</td><td>Green, Purple</td><td><span class="swatch" style="background:#e5484d"></span>Red</td></tr>
+        <tr><td>Skeletons</td><td>Purple</td><td><span class="swatch" style="background:#9b5de5"></span>Purple</td></tr>
+        <tr><td>Skeleton Warriors</td><td>Purple, Red</td><td><span class="swatch" style="background:#9b5de5"></span>Purple</td></tr>
+        <tr><td>Blue, Green, Purple, Red Slimes</td><td>One colour each</td><td>Each slime in its own colour</td></tr>
+        <tr><td>Rainbow Slime</td><td>Two cards each of five colours</td><td><span class="swatch" style="background:#e5484d"></span>Red, for now</td></tr>
+        <tr><td>Spiders</td><td>Green, Purple, Red</td><td><span class="swatch" style="background:#3DAE5C"></span>Green</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>A board that shows its state</h3>
+  <p>Many chapters, from 023 to 039, changed the board itself. The text was redrawn sharply at any size with a real font. Each portrait gained a ring of colour, a life badge and a mana band that curves around the portrait. The deck, discard and destroyed counts became a set of numbers beside the portrait. The portraits moved into the window's corners. A hand of cards fans out along the bottom, and a card in hand grows when pointed at. A right click enlarges a card in the middle of the screen.</p>
+
+  <p>Life changes were made easy to read. When a side loses life, a red flash runs along its band once for each point, and a number such as "-3" fades in beside it. Try it below.</p>
+
+  <div class="demo" aria-labelledby="life-title">
+    <h4 id="life-title">A change in life</h4>
+    <p class="hint">A recreation of chapter 039: the band flashes once for each point lost, and the change fades in and out beside it. Flashes speed up for big changes, so no more than 15 are shown.</p>
+    <div class="lifeline">
+      <div class="lifeband" id="lifeband"><span id="lifenum" aria-live="polite">20</span></div>
+      <span class="delta" id="lifedelta" aria-hidden="true">-3</span>
+    </div>
+    <p>
+      <button type="button" id="life-lose3">Lose 3 life</button>
+      <button type="button" id="life-gain2" class="ghost">Gain 2 life</button>
+    </p>
+  </div>
+
+  <h3>Turn phases</h3>
+  <p>Chapter 039 added a strip of eight phases between the two sides: Start, Draw, Mana, Primary, Combat, Secondary, Cleanup and End. Only three of them are real steps in the game: Primary, Combat and End. The others are shown for now, and the chapter says so. Try moving through the turn.</p>
+
+  <div class="demo" aria-labelledby="phase-title">
+    <h4 id="phase-title">The phase strip</h4>
+    <p class="hint">The glowing box slides to the next phase. A dot marks the three real steps.</p>
+    <div class="phases" id="phases" role="group" aria-label="Turn phases">
+      <span class="box" id="phasebox" aria-hidden="true"></span>
+    </div>
+    <p class="legend">Dot = a real game step: Primary, Combat and End.</p>
+    <p><button type="button" id="phase-next">Next phase</button></p>
+  </div>
+
+  <h3>Sets, codes and reprints</h3>
+  <p>Sets became named collections. The Dragon's sets were first called D003 and D004 (chapter 031), then named The Rogue and The Dragon, with four-letter codes such as <span class="mono">DRGN</span> (chapter 033). A card's id combines the code and the name, for example <span class="mono">DRGN-Flint_Urchin</span>. A rule was written down: a card with the same name in two sets must have the same numbers. Chapter 033 explains the reason. The loader checks it when the game starts.</p>
+
+  <aside class="callout" style="--accent: var(--dragon)">
+    <h4>What is a set code?</h4>
+    <p>A set code is a short label that tells one card collection from another. Because a card's id starts with its set code, the same card name can exist in two sets without a clash.</p>
+  </aside>
+
+  <h3>Abbazagorath, Alpha One and the zombie ladder</h3>
+  <p>Abbazagorath became the player, with a 40-card Red deck built from the Dragon's cards (chapter 032). Chapter 037 added a set called Alpha One. It has 276 cards, each with a new name but the same colour, cost and stats as a card in the first set of Magic: The Gathering, from a copy of that set's list. Each spell got a single simple effect, which was the game's own addition. The Zombies became the first opponent, and the owner gave them all five colours on their portrait ring (chapter 038). Chapter 039 then gave Abbazagorath a deck of Red cards from Alpha One.</p>
+
+  <h3>The hand, and the sort controls</h3>
+  <p>The hand was made into a fan, with the cards overlapping. Eight cards fill the width of the five slots. Two plain controls at the bottom of the screen sort the hand by name, colour, cost, type, attack, defence or rarity, with an arrow for ascending or descending. A card in hand is shown in a compact form at rest, with a larger name and numbers, and creatures keep a notch for attack and defence. It shows the whole card when raised, dragged or enlarged.</p>
+
+  <figure>
+    <img src="img/rogue-endclose.png" width="1280" height="720" loading="lazy" alt="A close-up of the round End Turn button at full brightness, with its light moving around the circle.">
+    <figcaption>The End Turn button in its brightest state. It began as a circle in The Rogue, and in The Dragon it moved to sit after the phase strip. Note that this picture is from The Rogue, before the move.</figcaption>
+  </figure>
+
+  <aside class="callout" style="--accent: var(--ink)">
+    <h4>A change that was not made by the same tool</h4>
+    <p>Chapter 039 records that the fonts were swapped by a different AI tool, ChatGPT, and not by the assistant that wrote the notes. The new fonts, Emberkeep Sans, are a renamed copy of Liberation Sans. The notes say this changed the look of the card text, which now uses a proportional sans-serif, and that some rules text now wraps to a second line.</p>
+  </aside>
+
+  <div class="moments">
+    <h3>Key moments</h3>
+    <ol>
+      <li><span class="ch">001</span><p>The Rogue's engine and all its content come across under the new name. The game becomes The Dragon.</p></li>
+      <li><span class="ch">012</span><p>The published pack falls from about 100 MB to 13 MB, by leaving out the front and side views the game does not use yet.</p></li>
+      <li><span class="ch">013–021</span><p>The Bats, Hags, Kobolds, Ogres, Skeletons, Skeleton Warriors, Spiders and five kinds of Slime each get a 40-card deck.</p></li>
+      <li><span class="ch">024–030</span><p>Portraits gain rings of colour. Life, mana and the pile counters become badges and curved bands around each portrait.</p></li>
+      <li><span class="ch">033</span><p>Set names, four-letter codes and card ids are written down as rules, with a check at load time.</p></li>
+      <li><span class="ch">037</span><p>Alpha One adds 276 cards with new names.</p></li>
+      <li><span class="ch">039</span><p>Hover and zoom sizes are exact at any window size. Counter bands take the curve of the portrait. A life change is shown with a flash.</p></li>
+      <li><span class="ch">040</span><p>The phase strip, hand limit, sets with icons and art, and life feedback are finished. The game is closed as the end of its iteration.</p></li>
+    </ol>
+  </div>
+
+  <div class="carry">
+    <h3>Carried forward</h3>
+    <p>The Dragon's notes name the engine as the part to keep: the hand, the phase strip, the board drawing and the sets with their codes. The notes also list what to leave behind: the placeholder set icons, the unused fonts, and the rarity sort, which had no data behind it yet. The Dragon's project files hold no pictures, so this page shows none of its own for it.</p>
+  </div>
+</article>
+
+<!-- ============================ THE LICH KING ============================ -->
+<article class="game" id="lich" style="--accent: var(--lich)">
+  <header>
+    <p class="kicker">Game 5 · 3 December 2026 · 25 chapters</p>
+    <h2>The Lich King</h2>
+    <p class="deck">The game where the work turned to quality: official card types and rarities, a second set of 277 cards, a review of the whole project, and a long tidy-up that moved more of the game into data.</p>
+  </header>
+
+  <p>The Lich King began from The Dragon's engine and content, under a new name, with a new title that reads "THE LICH KING". Its first changes were to names and rules. The first set became Alpha. Its card types became Creature, Interrupt, Ritual, Charm and Relic. Rarities arrived as a list in a data file: Common, Uncommon, Rare and Epic (chapters 002 to 004).</p>
+  <p>Beta, a second set, followed. It holds 277 cards. Most of its names and numbers match cards in Alpha, and one card is new. Shagobeth replaced Abbazagorath as the player, with a Purple deck from Beta (chapters 005 and 006).</p>
+
+  <aside class="callout" style="--accent: var(--lich)">
+    <h4>What is a reprint?</h4>
+    <p>A reprint is the same card printed again in another set. In this game a reprint keeps the same name, cost and stats, but its id changes, so it reads as <span class="mono">BETA-</span> and not <span class="mono">ALPH-</span>. The loader checks that the two copies really match.</p>
+  </aside>
+
+  <h3>A review, and a split</h3>
+  <p>A review of the whole project found nine things worth fixing. None had broken the game, but most would have broken on the next change to the data. The board screen had grown to 2,424 lines, mixing input, layout, sorting, drawing and animation. It was split into smaller parts, leaving 1,685 lines in the screen itself. The rest moved into card text, card drawing, arithmetic, life-change tracking and sleep icons. All tests passed after the split, including nine new ones for the new parts.</p>
+
+  <div class="split" aria-label="Board screen lines, before and after the split">
+    <div class="row"><span>Before</span><div class="seg"><span style="width:100%;background:var(--lich)"></span></div></div>
+    <div class="row"><span>Screen after</span><div class="seg"><span style="width:69.5%;background:var(--lich)"></span><span style="width:30.5%;background:var(--panel-2)"></span></div></div>
+  </div>
+  <p class="legend">2,424 lines before; 1,685 after. The lighter part is the code moved into new files.</p>
+
+  <h3>Engineering the game to last</h3>
+  <p>The rest of the iteration tidied the engine. The board works out its layout once per match, not many times a frame. The game reads each set and mob file once per match instead of twice. The memory used by text is capped, so a long window drag cannot grow it without limit. A creature on the board now has its own number, so a copy of the same card cannot be mistaken for the one an interrupt aimed at. Game values such as window settings and colours moved from code into data.</p>
+
+  <div class="moments">
+    <h3>Key moments</h3>
+    <ol>
+      <li><span class="ch">002</span><p>The set becomes Alpha. The window stops being locked to the board's shape, so it can be maximised, and F11 gives full screen.</p></li>
+      <li><span class="ch">003</span><p>Creature, Interrupt, Ritual, Charm and Relic become the official card types. Charm and Relic are refused until they have rules.</p></li>
+      <li><span class="ch">004</span><p>Common, Uncommon, Rare and Epic become the official rarities, listed in data.</p></li>
+      <li><span class="ch">005</span><p>Beta is added: 277 cards, with rarities taken from the original game's common, uncommon and rare cards. It has no lands.</p></li>
+      <li><span class="ch">007</span><p>Each rarity gets a colour, and the set icon on a card is painted in it.</p></li>
+      <li><span class="ch">008–010</span><p>Large cards get bigger rules text. The window keeps the board's shape, and black bars show only in full screen.</p></li>
+      <li><span class="ch">012</span><p>Esc asks before a forfeit or before leaving the title screen. The sort arrow is drawn smoothly.</p></li>
+      <li><span class="ch">013</span><p>A review finds nine issues, and each is fixed with a test.</p></li>
+      <li><span class="ch">021–023</span><p>Packages are pinned so every machine restores the same versions. Unused code and fonts are removed.</p></li>
+      <li><span class="ch">024–025</span><p>The game closes at version 1.0.0.0. Its final notes say that the game had not been played on screen since chapter 012, and list the checks it did run.</p></li>
+    </ol>
+  </div>
+
+  <aside class="callout" style="--accent: var(--lich)">
+    <h4>What is an interrupt?</h4>
+    <p>An interrupt can be played at almost any moment, including on the other side's turn. It waits on the stack, so the newest card resolves first. The Rogue introduced instants, and The Lich King renamed them interrupts.</p>
+  </aside>
+
+  <div class="carry">
+    <h3>Carried forward</h3>
+    <p>The Lich King's notes name the engine to keep: the scene system, the question screens, the rules and their tests, the board drawing, the sort control and the text drawing. They also name what to leave behind, including the destroyed count, which is always 0 until it has a mechanic, and the Close button, which ends a match without asking. The notes say that the next game should check its layout on screen, not only in tests.</p>
+  </div>
+</article>
+
+<!-- ============================ IDEAS CARRIED ============================ -->
+<section id="carried" class="block">
+  <p class="eyebrow">Across all five games</p>
+  <h2>Ideas that carried forward</h2>
+  <p>Some ideas started in one game and were used in every game after it. The table shows where they began and where they went.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Idea</th><th>First appeared</th><th>Where it went next</th></tr></thead>
+      <tbody>
+        <tr><td>Define the game in data files, and let the code read them</td><td>The Knight, ch. 011</td><td>Used in every game. The Lich King moved the last game-specific values into data (ch. 022).</td></tr>
+        <tr><td>One scene per screen (intro, title, board)</td><td>The Knight, ch. 009</td><td>Kept through The Lich King, which added question screens (ch. 012).</td></tr>
+        <tr><td>Errors that name the file and line</td><td>The Wizard, ch. 009</td><td>Kept in every game. The Dragon's version stamp was added to the same kind of message (ch. 013).</td></tr>
+        <tr><td>Publishing as one file, then a data pack</td><td>The Knight, ch. 021, then The Wizard, ch. 011</td><td>The Rogue shrank the pack (ch. 002), and The Dragon left out unused images (ch. 012).</td></tr>
+        <tr><td>The studio intro and the Dungine splash</td><td>The Knight, ch. 004; The Wizard, ch. 012</td><td>The splash became a series rule. It is shown in every game.</td></tr>
+        <tr><td>Rules kept apart from drawing</td><td>The Knight, ch. 022 (a lesson)</td><td>Used by The Wizard, The Rogue and The Lich King, and tested without a window.</td></tr>
+        <tr><td>The stack, where the newest card resolves first</td><td>The Rogue, ch. 012</td><td>Kept as interrupts in The Lich King (ch. 003).</td></tr>
+        <tr><td>Cards with set codes and ids</td><td>The Dragon, ch. 033</td><td>Used by Alpha and Beta in The Lich King, which checks reprints against each other.</td></tr>
+        <tr><td>Mobs own their cards</td><td>The Rogue, ch. 011</td><td>The Dragon gave the monsters decks, and their colours came from data (ch. 022).</td></tr>
+        <tr><td>Rarity as a list in data</td><td>The Lich King, ch. 004</td><td>Rarity colours on the set icon (ch. 007), and a sort by rarity.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================ NUMBERS ============================ -->
+<section id="numbers" class="block">
+  <p class="eyebrow">By the numbers</p>
+  <h2>How much was made</h2>
+
+  <h3>Chapters per game</h3>
+  <div class="bars" role="img" aria-label="Chapters per game: The Knight 22, The Wizard 12, The Rogue 14, The Dragon 41, The Lich King 25.">
+    <div class="bar-row" style="--accent: var(--knight)"><span class="name">The Knight</span><span class="track"><span class="fill" style="--w: 53.7%"></span></span><span class="val">22</span></div>
+    <div class="bar-row" style="--accent: var(--wizard)"><span class="name">The Wizard</span><span class="track"><span class="fill" style="--w: 29.3%"></span></span><span class="val">12</span></div>
+    <div class="bar-row" style="--accent: var(--rogue)"><span class="name">The Rogue</span><span class="track"><span class="fill" style="--w: 34.1%"></span></span><span class="val">14</span></div>
+    <div class="bar-row" style="--accent: var(--dragon)"><span class="name">The Dragon</span><span class="track"><span class="fill" style="--w: 100%"></span></span><span class="val">41</span></div>
+    <div class="bar-row" style="--accent: var(--lich)"><span class="name">The Lich King</span><span class="track"><span class="fill" style="--w: 61%"></span></span><span class="val">25</span></div>
+  </div>
+
+  <h3>Automated checks passing at the close of each game</h3>
+  <p>These are the last test counts each game's notes give. Each test is a program that checks the game still works, such as playing a computer-against-computer match to the end.</p>
+  <div class="bars" role="img" aria-label="Tests passing at each game's close: The Knight 17, The Wizard 34, The Rogue 52, The Dragon 62, The Lich King 89.">
+    <div class="bar-row" style="--accent: var(--knight)"><span class="name">The Knight</span><span class="track"><span class="fill" style="--w: 19.1%"></span></span><span class="val">17</span></div>
+    <div class="bar-row" style="--accent: var(--wizard)"><span class="name">The Wizard</span><span class="track"><span class="fill" style="--w: 38.2%"></span></span><span class="val">34</span></div>
+    <div class="bar-row" style="--accent: var(--rogue)"><span class="name">The Rogue</span><span class="track"><span class="fill" style="--w: 58.4%"></span></span><span class="val">52</span></div>
+    <div class="bar-row" style="--accent: var(--dragon)"><span class="name">The Dragon</span><span class="track"><span class="fill" style="--w: 69.7%"></span></span><span class="val">62</span></div>
+    <div class="bar-row" style="--accent: var(--lich)"><span class="name">The Lich King</span><span class="track"><span class="fill" style="--w: 100%"></span></span><span class="val">89</span></div>
+  </div>
+
+  <h3>The size of the published game</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Game</th><th>What changed</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr><td>The Wizard</td><td>Data moved out of the program file (ch. 011)</td><td>Program 112.7 MB → 40.5 MB, with a 71.9 MB pack beside it</td></tr>
+        <tr><td>The Rogue</td><td>Portraits shrunk in the pack only (ch. 002)</td><td>Pack 144.6 MB → 98.9 MB</td></tr>
+        <tr><td>The Dragon</td><td>Front and side views left out of the pack (ch. 012)</td><td>Pack about 100 MB → 13 MB</td></tr>
+        <tr><td>The Lich King</td><td>Final published build (ch. 024)</td><td>Pack about 16 to 17 MB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="legend">Sizes are as the notes record them, and were measured on the machine each chapter describes.</p>
+</section>
+
+<!-- ============================ LESSONS ============================ -->
+<section id="lessons" class="block">
+  <p class="eyebrow">What the notes say</p>
+  <h2>Lessons from the notes</h2>
+  <div class="lessons">
+    <div class="lesson" style="border-top: 3px solid var(--knight)">
+      <h3>Write the data first</h3>
+      <p>Each game was defined by files its code read. Changing a number meant editing a file, not finding it in the code (The Knight, ch. 011 and 022).</p>
+    </div>
+    <div class="lesson" style="border-top: 3px solid var(--wizard)">
+      <h3>Check before writing</h3>
+      <p>Once, a script overwrote two files the owner had added while the work was under way. The notes record it, and the rule became: check before writing (The Wizard, ch. 002).</p>
+    </div>
+    <div class="lesson" style="border-top: 3px solid var(--rogue)">
+      <h3>Look at the screen</h3>
+      <p>Test pictures caught layout and font faults that tests could not. The Wizard's notes say that making that screen check a repeatable tool is still worth doing (ch. 012).</p>
+    </div>
+    <div class="lesson" style="border-top: 3px solid var(--dragon)">
+      <h3>Ask which layout is meant</h3>
+      <p>Several controls on The Dragon's board moved three or four times, because a request could be read two ways. The notes advise asking before moving things.</p>
+    </div>
+    <div class="lesson" style="border-top: 3px solid var(--dragon)">
+      <h3>Test the published game</h3>
+      <p>Packaging faults only showed in the published file, run from an empty folder (The Wizard, ch. 012). Old data beside a new build caused several problems, so later checks used a fresh copy (The Dragon, ch. 040 and 041).</p>
+    </div>
+    <div class="lesson" style="border-top: 3px solid var(--lich)">
+      <h3>Playing is the real check</h3>
+      <p>The Lich King's notes say that after chapter 012, the game was not played on screen. A game is not fully checked until someone has played it, and the notes say so plainly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TERMS ============================ -->
+<section id="terms" class="block">
+  <p class="eyebrow">Reference</p>
+  <h2>Words used on this page</h2>
+  <dl class="terms">
+    <dt>Engine</dt><dd>The shared code that runs a game: screens, drawing, input and the rules. Each game was built on one.</dd>
+    <dt>Scene</dt><dd>One screen of the game, such as the studio intro, the title screen or the board.</dd>
+    <dt>Data file</dt><dd>A plain text file of numbers, names and settings, read by the game when it starts. The folder that holds them is called AppData.</dd>
+    <dt>Repository</dt><dd>The project's folder, with its full history. Each saved step in that history is a commit.</dd>
+    <dt>Test</dt><dd>An automatic check that runs the game's code, for example a computer playing a full match.</dd>
+    <dt>Publish</dt><dd>Packing the game so it runs on another computer without a developer's tools.</dd>
+    <dt>Data pack</dt><dd>A compressed file, named AppData.pak, that holds the game's data and sits beside the game.</dd>
+    <dt>Mana Well</dt><dd>The pool a side spends each turn to cast cards. It grows over time.</dd>
+    <dt>Creature, spell, interrupt</dt><dd>Card types. A creature stays on the board. A spell takes effect and goes to the discard pile. An interrupt can be cast at almost any moment.</dd>
+    <dt>Stack</dt><dd>A pile of cards waiting to take effect. The newest card resolves first.</dd>
+    <dt>Set and set code</dt><dd>A named collection of cards, with a short code such as DRGN that starts each card's id.</dd>
+    <dt>Reprint</dt><dd>The same card, with the same name and numbers, in another set.</dd>
+    <dt>Rarity</dt><dd>How common a card is: Common, Uncommon, Rare or Epic in The Lich King.</dd>
+    <dt>Silhouette</dt><dd>A shape filled in one solid colour, with no inner detail. The studio intro is drawn this way.</dd>
+    <dt>Dithering</dt><dd>Making shades of grey from a pattern of black and white dots.</dd>
+    <dt>Frame</dt><dd>One still picture in an animation. A 24-frames-per-second film shows 24 of them each second.</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>This page is built from the "Making of" notes in the five game folders: 114 chapters, dated 30 November to 3 December 2026. Where a chapter said something was not checked on screen or on a platform, this page keeps that. The sound and the animations on this page are recreations made from the notes' descriptions, not the games' own files.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Sound (recreations made from the notes' descriptions) ---------- */
+  var ctx = null;
+  var status = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+  function audio() {
+    if (!ctx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) throw new Error("no audio");
+      ctx = new C();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function noiseBuffer(a, secs) {
+    var b = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * secs)), a.sampleRate);
+    var d = b.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function clunk() {
+    var a = audio(), t = a.currentTime;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(180, t);
+    o.frequency.exponentialRampToValueAtTime(55, t + 0.22);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.9, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + 0.4);
+    var s = a.createBufferSource(); s.buffer = noiseBuffer(a, 0.04);
+    var f = a.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 2500;
+    var n = a.createGain();
+    n.gain.setValueAtTime(0.5, t); n.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    s.connect(f); f.connect(n); n.connect(a.destination);
+    s.start(t);
+  }
+  function thunder() {
+    var a = audio(), t = a.currentTime;
+    var crack = a.createBufferSource(); crack.buffer = noiseBuffer(a, 0.08);
+    var cf = a.createBiquadFilter(); cf.type = "highpass"; cf.frequency.value = 1800;
+    var cg = a.createGain();
+    cg.gain.setValueAtTime(0.8, t); cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+    crack.connect(cf); cf.connect(cg); cg.connect(a.destination); crack.start(t);
+    var rum = a.createBufferSource(); rum.buffer = noiseBuffer(a, 2.8);
+    var lp = a.createBiquadFilter(); lp.type = "lowpass";
+    lp.frequency.setValueAtTime(1400, t + 0.05);
+    lp.frequency.exponentialRampToValueAtTime(90, t + 2.6);
+    var rg = a.createGain();
+    rg.gain.setValueAtTime(0.0001, t);
+    rg.gain.exponentialRampToValueAtTime(0.9, t + 0.12);
+    rg.gain.exponentialRampToValueAtTime(0.0001, t + 2.7);
+    rum.connect(lp); lp.connect(rg); rg.connect(a.destination);
+    rum.start(t + 0.05);
+  }
+  function soundTry(fn, id, ok) {
+    try { fn(); status(id, ok); }
+    catch (e) { status(id, "Sound is blocked in this viewer. The descriptions above still apply."); }
+  }
+  document.getElementById("snd-clunk").addEventListener("click", function () {
+    soundTry(clunk, "snd-status", "Playing the clunk.");
+  });
+  document.getElementById("snd-thunder").addEventListener("click", function () {
+    soundTry(thunder, "snd-status", "Playing the thunderclap.");
+  });
+
+  /* ---------- Fireball flight (chapter 006) ---------- */
+  var cv = document.getElementById("fb");
+  var g2 = cv.getContext("2d");
+  var fbStart = 0, fbRunning = false, parts = [], embers = [];
+  var P0 = { x: 110, y: 130 }, C1 = { x: 300, y: 12 }, P1 = { x: 520, y: 130 };
+  var FLIGHT = 0.6, BURST = 0.6;
+  function bez(t) {
+    var u = 1 - t;
+    return {
+      x: u * u * P0.x + 2 * u * t * C1.x + t * t * P1.x,
+      y: u * u * P0.y + 2 * u * t * C1.y + t * t * P1.y
+    };
+  }
+  function drawBoard(showCard) {
+    g2.fillStyle = "#101216"; g2.fillRect(0, 0, cv.width, cv.height);
+    g2.fillStyle = "#1a1e24"; g2.strokeStyle = "#2d333d"; g2.lineWidth = 2;
+    g2.beginPath(); g2.roundRect(30, 60, 150, 140, 10); g2.fill(); g2.stroke();
+    g2.fillStyle = showCard ? "#ebe7de" : "#3a3f48";
+    g2.font = "700 15px Bricolage Grotesque, Segoe UI, sans-serif";
+    g2.textAlign = "center";
+    g2.fillText("Fireball", 105, 96);
+    g2.font = "600 12px sans-serif"; g2.fillStyle = "#a4aab4";
+    g2.fillText("Spell · cost 3", 105, 118);
+    g2.fillText("2 damage", 105, 136);
+    g2.fillStyle = "#1a1e24"; g2.strokeStyle = "#2d333d";
+    g2.beginPath(); g2.roundRect(440, 70, 160, 120, 10); g2.fill(); g2.stroke();
+    g2.beginPath(); g2.arc(520, 130, 40, 0, Math.PI * 2);
+    g2.fillStyle = "#3b4150"; g2.fill();
+    g2.fillStyle = "#a4aab4"; g2.font = "600 12px sans-serif";
+    g2.fillText("Creature", 520, 196);
+  }
+  function spawn(list, x, y, vx, vy, life, r, col) { list.push({ x: x, y: y, vx: vx, vy: vy, life: life, age: 0, r: r, col: col }); }
+  function frame(now) {
+    var t = (now - fbStart) / 1000;
+    drawBoard(t < FLIGHT);
+    if (t < FLIGHT) {
+      var p = bez(t / FLIGHT);
+      spawn(parts, p.x, p.y, (Math.random() - 0.5) * 0.6, -0.4 - Math.random() * 0.6, 0.45, 9 - Math.random() * 3, "255,140,60");
+      parts.forEach(function (q) { q.x += q.vx; q.y += q.vy; });
+      parts.forEach(function (q) { q.age += 1 / 60; });
+      parts = parts.filter(function (q) { return q.age < q.life; });
+      parts.forEach(function (q) {
+        var k = 1 - q.age / q.life;
+        g2.fillStyle = "rgba(" + q.col + "," + (0.55 * k) + ")";
+        g2.beginPath(); g2.arc(q.x, q.y, q.r * k, 0, Math.PI * 2); g2.fill();
+      });
+      var grad = g2.createRadialGradient(p.x, p.y, 2, p.x, p.y, 20);
+      grad.addColorStop(0, "#fff6c2"); grad.addColorStop(0.4, "#ffb347"); grad.addColorStop(1, "rgba(255,80,20,0)");
+      g2.fillStyle = grad; g2.beginPath(); g2.arc(p.x, p.y, 20, 0, Math.PI * 2); g2.fill();
+    } else if (t < FLIGHT + BURST) {
+      var u = (t - FLIGHT) / BURST;
+      if (embers.length === 0) {
+        for (var i = 0; i < 46; i++) {
+          var a = Math.random() * Math.PI * 2, s = 1.5 + Math.random() * 3.5;
+          spawn(embers, P1.x, P1.y, Math.cos(a) * s, Math.sin(a) * s - 1, 0.9, 2.5 + Math.random() * 2, "255,190,80");
+        }
+      }
+      g2.fillStyle = "rgba(255,120,40," + (0.9 - u * 0.7) + ")";
+      g2.beginPath(); g2.arc(P1.x, P1.y, 40 + u * 34, 0, Math.PI * 2); g2.fill();
+      g2.fillStyle = "rgba(255,230,160," + (1 - u) + ")";
+      g2.beginPath(); g2.arc(P1.x, P1.y, 18 + u * 10, 0, Math.PI * 2); g2.fill();
+      embers.forEach(function (q) { q.x += q.vx; q.y += q.vy; q.vy += 0.09; q.age += 1 / 60; });
+      embers.forEach(function (q) {
+        var k = Math.max(0, 1 - q.age / q.life);
+        g2.fillStyle = "rgba(" + q.col + "," + k + ")";
+        g2.beginPath(); g2.arc(q.x, q.y, q.r * k, 0, Math.PI * 2); g2.fill();
+      });
+      embers = embers.filter(function (q) { return q.age < q.life; });
+    } else {
+      fbRunning = false;
+      parts = []; embers = [];
+      drawBoard(false);
+      g2.fillStyle = "#a4aab4"; g2.font = "600 13px sans-serif"; g2.textAlign = "center";
+      g2.fillText("The fire is out. Cast again to replay.", cv.width / 2, 240);
+      status("fb-status", "Done. Cast again to replay.");
+      return;
+    }
+    g2.fillStyle = "#a4aab4"; g2.font = "600 13px sans-serif"; g2.textAlign = "center";
+    requestAnimationFrame(frame);
+  }
+  drawBoard(true);
+  document.getElementById("fb-go").addEventListener("click", function () {
+    if (fbRunning) return;
+    fbRunning = true; fbStart = performance.now(); parts = []; embers = [];
+    status("fb-status", "Casting...");
+    requestAnimationFrame(frame);
+  });
+
+  /* ---------- Life change (chapter 039) ---------- */
+  var band = document.getElementById("lifeband");
+  var num = document.getElementById("lifenum");
+  var delta = document.getElementById("lifedelta");
+  var life = 20, flashing = false;
+  function showChange(amount, gain) {
+    if (flashing) return;
+    flashing = true;
+    var flashes = Math.min(Math.abs(amount), 15);
+    var per = Math.max(0.2, Math.min(0.3, 3 / flashes)); /* seconds per flash, as the notes give */
+    var cls = gain ? "gain" : "flash";
+    life = life + (gain ? amount : -amount);
+    num.textContent = String(life);
+    delta.textContent = (gain ? "+" : "-") + amount;
+    delta.className = "delta" + (gain ? " gain" : "");
+    void delta.offsetWidth;
+    delta.classList.add("show");
+    var i = 0;
+    (function step() {
+      if (i >= flashes) { flashing = false; return; }
+      band.style.setProperty("--per", per + "s");
+      band.classList.remove("flash", "gain");
+      void band.offsetWidth;
+      band.classList.add(cls);
+      i++;
+      setTimeout(step, per * 1000);
+    })();
+    setTimeout(function () { delta.classList.remove("show"); }, 3000);
+  }
+  document.getElementById("life-lose3").addEventListener("click", function () { showChange(3, false); });
+  document.getElementById("life-gain2").addEventListener("click", function () { showChange(2, true); });
+
+  /* ---------- Phase strip (chapter 039) ---------- */
+  var names = ["Start", "Draw", "Mana", "Primary", "Combat", "Secondary", "Cleanup", "End"];
+  var real = { Primary: 1, Combat: 1, End: 1 };
+  var strip = document.getElementById("phases");
+  var box = document.getElementById("phasebox");
+  var els = [];
+  names.forEach(function (n, i) {
+    if (i > 0) { var s = document.createElement("span"); s.className = "sep"; s.textContent = ">"; s.setAttribute("aria-hidden", "true"); strip.appendChild(s); }
+    var p = document.createElement("span");
+    p.className = "p" + (real[n] ? " real" : "");
+    p.textContent = n;
+    strip.appendChild(p);
+    els.push(p);
+  });
+  var cur = 0;
+  function placeBox() {
+    var el = els[cur];
+    box.style.width = el.offsetWidth + "px";
+    box.style.height = el.offsetHeight + "px";
+    box.style.transform = "translate(" + el.offsetLeft + "px," + el.offsetTop + "px)";
+    els.forEach(function (e, i) { e.classList.toggle("lit", i === cur); });
+  }
+  document.getElementById("phase-next").addEventListener("click", function () {
+    cur = (cur + 1) % names.length;
+    placeBox();
+    status("phase-next", "");
+  });
+  placeBox();
+  window.addEventListener("resize", placeBox);
+})();
+</script>
+</body>
+</html>
