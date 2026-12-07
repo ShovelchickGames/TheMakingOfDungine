@@ -8,7 +8,9 @@
 
 This will document the development of the Dungine game engine over 9 seperate "phases" before releasing version 1.0.
 
-Important documentation:
+Important documentation and resources:
+
+- [Dungeon design document](/docs/Dungine-DesignDocument.md)
 
 ---
 
@@ -41,7 +43,6 @@ Important documentation:
   - [The Vampire and his Dog](https://github.com/ShovelchickGames/TheVampireAndHisDog)
   - [TBD]()
   - [TBD]()
-
 
 ---
 
