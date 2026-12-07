@@ -10,18 +10,13 @@ This will document the development of the Dungine game engine over 9 seperate "p
 
 Important documentation:
 
-
+---
 
 <div align="center">
 
   ![PhaseOne](.github/repo/readme/384x1XX/PhaseOne.png)
 
-|            |   |
-|-----------:|---|
-| CHARACTERS | Sir Roderick, Mordenhalden, Tamora, Abbazagorath (Dragon), Shagobeth |
-| SETS | Knight, Wizard, Alpha, Beta, Unlimited |
-| UI | Intros, Combat, Animation, Card template, Set symbol |
-| MECHANICS | Card color/type/rarity, Character color
+  [Phase One overview](dev/PhaseOne/phase-one-history.md)
 
   <table>
     <tr>
@@ -42,11 +37,15 @@ Important documentation:
 
 </div>
 
+---
+
 <div align="center">
 
   ![PhaseTwo](.github/repo/readme/384x1XX/PhaseTwo.png)
 
 </div>
+
+---
 
 <div align="center">
 
@@ -54,11 +53,15 @@ Important documentation:
 
 </div>
 
+---
+
 <div align="center">
 
   ![PhaseFour](.github/repo/readme/384x1XX/PhaseFour.png)
 
 </div>
+
+---
 
 <div align="center">
 
@@ -66,11 +69,15 @@ Important documentation:
 
 </div>
 
+---
+
 <div align="center">
 
   ![PhaseSix](.github/repo/readme/384x1XX/PhaseSix.png)
 
 </div>
+
+---
 
 <div align="center">
 
@@ -78,17 +85,23 @@ Important documentation:
 
 </div>
 
+---
+
 <div align="center">
 
   ![PhaseEight](.github/repo/readme/384x1XX/PhaseEight.png)
 
 </div>
 
+---
+
 <div align="center">
 
   ![PhaseNine](.github/repo/readme/384x1XX/PhaseNine.png)
 
 </div>
+
+---
 
 <div align="center">
 
